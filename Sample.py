@@ -222,7 +222,7 @@ def main():
                 print("Clearance must be between 1 and 5.")
         except Exception:
             # this catches if they type a word instead of a number
-            print("Invalid input: Clearance level must be a numeric value.")
+            print("Invalid input: Clearance level must be a numeric value")
             
     active_level = check_access_level(current_user.get_clearance_level())
     
