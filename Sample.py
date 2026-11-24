@@ -110,7 +110,7 @@ def select_environment():
         print("Connecting to Local Development Cluster...")
         ip_address = "127.0.0.1"
     else:
-        print("Error: Unrecognized environment. Defaulting to safe-mode...")
+        print("Error: Unrecognized environment. Defaulting to safe-mode")
         env = "safe-mode"
         ip_address = "0.0.0.0"
             
