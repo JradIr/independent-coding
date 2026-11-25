@@ -263,6 +263,6 @@ def main():
 # this makes sure it only runs if it's the main file
 if __name__ == "__main__":
     main()
-    print("\nSession ended.")
+    print("\nSession ended")
 
 print("this is an additional print statement")
