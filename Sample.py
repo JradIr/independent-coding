@@ -107,7 +107,7 @@ def select_environment():
         print("Connecting to Staging Server (us-west-2)...")
         ip_address = "192.168.2.50"
     elif env == "dev":
-        print("Connecting to Local Development Cluster...")
+        print("Connecting to Local Development Cluster")
         ip_address = "127.0.0.1"
     else:
         print("Error: Unrecognized environment. Defaulting to safe-mode")
