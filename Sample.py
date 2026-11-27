@@ -240,7 +240,7 @@ def main():
     confirmation = confirm_deployment()
     
     if confirmation == True:
-        print("\nDeploying payload...")
+        print("\nDeploying payload.")
         time.sleep(2)
         print("Deployment successful!")
         global_deployment_status = "SUCCESS"
