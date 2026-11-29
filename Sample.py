@@ -255,7 +255,7 @@ def main():
     print("level clearance: " + str(active_level))
     print("Target Environment: " + target_env + " (" + ip_address + ")")
     print("Final Status: " + global_deployment_status)
-    print("--------------------------")
+    print("-----------------------")
     
     log_deployment(current_user.get_username(), active_level, target_env, global_deployment_status)
     log_deployment_backup(current_user.get_username(), active_level, target_env, global_deployment_status)
