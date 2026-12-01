@@ -40,7 +40,7 @@ def get_mood():
 def get_activity():
     """Prompt the user for their favorite activity."""
     activities = [
-        "Reading",
+        "Readin",
         "Gaming",
         "Coding",
         "Drawing",
