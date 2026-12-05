@@ -1,5 +1,4 @@
 def safe_int(value):
-    """Convert a number-like input to an integer and handle errors gently."""
     try:
         return int(value)
     except ValueError:
