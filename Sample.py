@@ -1,70 +1,37 @@
-import time
-import random
 from datetime import datetime
-import sys
-import os
-import math
-
-global_deployment_status = "NOT_STARTED"
-admin_users_list = ["admin", "root", "sysadmin", "superuser"]
+import random
+import time
 
 
-class SystemAdministratorUserObject:
+class SystemAdministratorUser:
     def __init__(self, username, clearance_level=1):
         self.username = username
         self.clearance_level = clearance_level
         self.is_authenticated = False
 
-    def get_username(self):
-        return self.username
-
-    def set_username(self, updated_name):
-        self.username = updated_name
-
-    def get_clearance_level(self):
-        return self.clearance_level
-
-    def set_clearance_level(self, new_level):
-        self.clearance_level = new_level
-
-    def get_is_authenticated(self):
-        return self.is_authenticated
-
-    def set_is_authenticated(self, status):
-        self.is_authenticated = status
-
 
 def cool_loading_animation():
-    print("Initialize the Enterprises Framework (please waiting...")
-    for i in range(1, 101):
-        if i % 20 == 0:
-            print(f"Loading modules... {i}%")
-            time.sleep(0.5)
+    print("Initializing the Enterprise Framework (please wait)...")
+    for i in range(20, 101, 20):
+        print(f"Loading modules... {i}%")
+        time.sleep(0.5)
     print("The system is ready!")
 
 
 def simulate_mfa():
-    print("\n--- Multi-Factor Authentications ---")
-
+    print("\n--- Multi-Factor Authentication ---")
     correct_code = str(random.randint(100000, 999999))
     print(f"[SYSTEM MESSAGE: Your MFA code is {correct_code}]")
 
-    attempts_variable = 3
-
-    while attempts_variable > 0:
-        user_code = input("Enter the 6-digit MFA code sent to your device: ")
-
-        user_code = user_code.strip()
-
+    attempts_left = 3
+    while attempts_left > 0:
+        user_code = input("Enter the 6-digit MFA code sent to your device: ").strip()
         if user_code == correct_code:
             print("MFA Verified. Access granted.")
             return True
-        else:
-            attempts_variable = attempts_variable - 1
-            if attempts_variable > 0:
-                print("Invalid code. Attempts remaining: " + str(attempts_variable))
-            else:
-                print("Invalid code. You have 0 attempts left.")
+
+        attempts_left -= 1
+        print(f"Invalid code. Attempts remaining: {attempts_left}")
 
     print("MFA Failed. Security protocol engaged.")
     return False
@@ -72,52 +39,44 @@ def simulate_mfa():
 
 def check_access_level(level):
     print("\n--- Privilege Check ---")
-
-    if level == 5 or level > 5:
+    if level >= 5:
         print("Access Granted: Superuser (Root) privileges active.")
-        return level
-    elif level == 3 or level == 4:
+        return 5
+    if level >= 3:
         print("Access Granted: Administrator privileges active.")
         return level
-    elif level == 1 or level == 2:
-        print("Access Limited: Standard user privileges active.")
-        return level
-    else:
-        return 1
+    print("Access Limited: Standard user privileges active.")
+    return max(1, level)
 
 
 def select_environment():
     print("\n--- Environment Selection ---")
-    env = input("Target deployment environment (production, staging, or dev): ")
-    env = env.strip()
-    env = env.lower()
+    env = input("Target deployment environment (production, staging, or dev): ").strip().lower()
 
-    if env == "production":
-        print("Connecting to Production Server (us-east-1)...")
-        ip_address = "192.168.1.100"
-    elif env == "staging":
-        print("Connecting to Staging Server (us-west-2)...")
-        ip_address = "192.168.2.50"
-    elif env == "dev":
-        print("Connecting to Local Development Cluster")
-        ip_address = "127.0.0.1"
-    else:
-        print("Error: Unrecognized environment. Defaulting to safe-mode")
-        env = "safe-mode"
-        ip_address = "0.0.0.0"
+    environments = {
+        "production": ("Connecting to Production Server (us-east-1)...", "192.168.1.100"),
+        "staging": ("Connecting to Staging Server (us-west-2)...", "192.168.2.50"),
+        "dev": ("Connecting to Local Development Cluster...", "127.0.0.1"),
+    }
 
-    return env, ip_address
+    if env in environments:
+        message, ip_address = environments[env]
+        print(message)
+        return env, ip_address
+
+    print("Error: Unrecognized environment. Defaulting to safe-mode.")
+    return "safe-mode", "0.0.0.0"
 
 
 def run_pre_deployment_checks(env, ip_address):
-    print("\n--- Running System Checks on " + env.upper() + " (" + ip_address + ") ---")
+    print(f"\n--- Running System Checks on {env.upper()} ({ip_address}) ---")
     time.sleep(1)
 
     cpu_usage = random.randint(10, 85)
     memory_usage = random.randint(20, 90)
 
-    print("CPU Usage: " + str(cpu_usage) + "%")
-    print("Memory Usage: " + str(memory_usage) + "%")
+    print(f"CPU Usage: {cpu_usage}%")
+    print(f"Memory Usage: {memory_usage}%")
 
     if cpu_usage > 80:
         print("WARNING: High CPU resource usage detected.")
@@ -133,164 +92,98 @@ def run_pre_deployment_checks(env, ip_address):
 
 def confirm_deployment():
     print("\n--- Deployment Confirmation ---")
-    choice = input("Proceed with deployment? (yes/no): ")
-
-    if choice == "yes":
+    choice = input("Proceed with deployment? (yes/no): ").strip().lower()
+    if choice in ("yes", "y"):
         return True
-    elif choice == "y":
-        return True
-    elif choice == "no":
-        return False
-    elif choice == "n":
-        return False
-    else:
-        print("You didn't type yes or no so I am cancelling just to be safe.")
-        return False
+    if choice not in ("no", "n"):
+        print("Unrecognized response; cancelling deployment to be safe.")
+    return False
 
 
 def log_deployment(sysadmin_name, level, env, status):
-    time_now = datetime.now()
-    timestamp_string = (
-        str(time_now.year)
-        + "-"
-        + str(time_now.month)
-        + "-"
-        + str(time_now.day)
-        + " "
-        + str(time_now.hour)
-        + ":"
-        + str(time_now.minute)
+    now = datetime.now()
+    timestamp = now.strftime("%Y-%m-%d %H:%M")
+    primary_entry = (
+        f"[{timestamp}] User: {sysadmin_name} | Clearance: {level} | "
+        f"Env: {env} | Status: {status}\n"
     )
-
-    log_entry = (
-        "["
-        + timestamp_string
-        + "] User: "
-        + sysadmin_name
-        + " | Clearance: "
-        + str(level)
-        + " | Env: "
-        + env
-        + " | Status: "
-        + status
-        + "\n"
-    )
+    backup_entry = f"{now} - {sysadmin_name} - {level} - {env} - {status}\n"
 
     try:
-        log_file = open("deployment_log.txt", "a")
-        log_file.write(log_entry)
-        log_file.close()
+        with open("deployment_log.txt", "a", encoding="utf-8") as log_file:
+            log_file.write(primary_entry)
         print("Deployment successfully logged to 'deployment_log.txt'.")
-    except Exception as e:
-        print("Failed to write to log file")
-
-
-def log_deployment_backup(sysadmin_name, level, env, status):
-    time_now = datetime.now()
-    log_entry = (
-        str(time_now)
-        + " - "
-        + sysadmin_name
-        + " - "
-        + str(level)
-        + " - "
-        + env
-        + " - "
-        + status
-        + "\n"
-    )
+    except OSError as exc:
+        print(f"Failed to write to log file: {exc}")
 
     try:
-        backup_file = open("backup_deployment_log_v2.txt", "a")
-        backup_file.write(log_entry)
-        backup_file.close()
-    except Exception as e:
+        with open("backup_deployment_log_v2.txt", "a", encoding="utf-8") as backup_file:
+            backup_file.write(backup_entry)
+    except OSError:
         pass
 
 
+def prompt_clearance_level():
+    while True:
+        clearance_string = input("\nEnter security clearance level (1-5): ").strip()
+        try:
+            clearance_int = int(clearance_string)
+            if 1 <= clearance_int <= 5:
+                return clearance_int
+            print("Clearance must be between 1 and 5.")
+        except ValueError:
+            print("Invalid input: Clearance level must be a numeric value.")
+
+
 def main():
-    global global_deployment_status
     print("*******************************************")
-    print("*                                         *")
     print("*      ENTERPRISE DEPLOYMENT TERMINAL     *")
-    print("*             Version 1.0                 *")
-    print("*                                         *")
+    print("*               Version 1.0               *")
     print("*******************************************\n")
 
     cool_loading_animation()
 
-    user_input_name = input("Enter system admin username: ")
+    username = input("Enter system admin username: ").strip()
+    current_user = SystemAdministratorUser(username)
+    print(f"Authentication initiated for user: {current_user.username}")
 
-    current_user = SystemAdministratorUserObject(user_input_name)
-
-    print("Authenticated initiated for user: " + current_user.get_username())
-
-    mfa_result = simulate_mfa()
-    if mfa_result == False:
+    if not simulate_mfa():
         print("Session terminated due to security failure.")
-        sys.exit()
-    current_user.set_is_authenticated(True)
+        return
 
-    is_valid_number = False
-    while is_valid_number == False:
-        try:
-            clearance_string = input("\nEnter security clearance level (1-5): ")
-            clearance_int = int(clearance_string)
-
-            if clearance_int >= 1 and clearance_int <= 5:
-                current_user.set_clearance_level(clearance_int)
-                is_valid_number = True
-            else:
-                print("Clearance must be between 1 and 5.")
-        except Exception:
-            print("Invalid input: Clearance level must be a numeric value")
-
-    active_level = check_access_level(current_user.get_clearance_level())
+    current_user.is_authenticated = True
+    clearance_level = prompt_clearance_level()
+    current_user.clearance_level = clearance_level
+    active_level = check_access_level(current_user.clearance_level)
 
     target_env, ip_address = select_environment()
 
-    checks_passed = run_pre_deployment_checks(target_env, ip_address)
-
-    if checks_passed == False:
+    if not run_pre_deployment_checks(target_env, ip_address):
         print("\nDeployment aborted due to failed pre-deployment checks.")
-        log_deployment(
-            current_user.get_username(), active_level, target_env, "FAILED_PRE_CHECK"
-        )
-        log_deployment_backup(
-            current_user.get_username(), active_level, target_env, "FAILED_PRE_CHECK"
-        )
-        sys.exit()
+        log_deployment(current_user.username, active_level, target_env, "FAILED_PRE_CHECK")
+        return
 
-    confirmation = confirm_deployment()
-
-    if confirmation == True:
-        print("\nDeploying payload.")
+    if confirm_deployment():
+        print("\nDeploying payload...")
         time.sleep(2)
         print("Deployment successful!")
-        global_deployment_status = "SUCCESS"
+        status = "SUCCESS"
     else:
         print("\nDeployment cancelled by user.")
-        global_deployment_status = "CANCELLED"
+        status = "CANCELLED"
 
-    print("\n--- Deployment Summaries ")
-    print("Timestamp: " + str(datetime.now()))
-    print("User: " + current_user.get_username())
-    print("level clearance: " + str(active_level))
-    print("Target Environment: " + target_env + " (" + ip_address + ")")
-    print("Final Status: " + global_deployment_status)
-    print("--------------------")
+    print("\n--- Deployment Summary ---")
+    print(f"Timestamp: {datetime.now()}")
+    print(f"User: {current_user.username}")
+    print(f"Clearance Level: {active_level}")
+    print(f"Target Environment: {target_env} ({ip_address})")
+    print(f"Final Status: {status}")
+    print("--------------------------")
 
-    log_deployment(
-        current_user.get_username(), active_level, target_env, global_deployment_status
-    )
-    log_deployment_backup(
-        current_user.get_username(), active_level, target_env, global_deployment_status
-    )
-    current_user.set_is_authenticated(False)
+    log_deployment(current_user.username, active_level, target_env, status)
+    current_user.is_authenticated = False
+    print("\nSession ended")
 
 
 if __name__ == "__main__":
     main()
-    print("\nSession ended")
-
-print("this is an additional print statement")
