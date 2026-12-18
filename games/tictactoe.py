@@ -5,7 +5,7 @@ pygame.init()
 WIDTH, HEIGHT = 300, 300
 CELL_SIZE = 100
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Tic Tac Toe")
+pygame.display.set_caption("Tic Tac Toe!")
 font = pygame.font.SysFont(None, 36)
 
 board = [" "] * 9
