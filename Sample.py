@@ -38,7 +38,7 @@ def simulate_mfa():
 
 
 def check_access_level(level):
-    print("\n--- Privilege Check ---")
+    print("\n--- Privilege Check")
     if level >= 5:
         print("Access Granted: Superuser (Root) privileges active.")
         return 5
