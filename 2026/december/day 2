@@ -11,7 +11,7 @@ def anagram_groups(words):
     return list(groups.values())
     
 def main():
-    sample = ["tae", 'ate', 'tea', 'tan', 'nat', 'gyatt']
+    sample = ["tae", 'ate', 'tea', 'tan', 'nat', 'tag', 'agt']
     result = anagram_groups(sample)
     print(result)
     
