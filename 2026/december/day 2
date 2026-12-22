@@ -1,4 +1,4 @@
-def anagram_day2(words):
+def anagram_groups(words):
     groups = {}
     
     for word in words:
@@ -12,7 +12,7 @@ def anagram_day2(words):
     
 def main():
     sample = ["tae", 'ate', 'tea', 'tan', 'nat', 'gyatt']
-    result = anagram_day2(sample)
+    result = anagram_groups(sample)
     print(result)
     
 if __name__ == "__main__":
