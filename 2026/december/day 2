@@ -5,9 +5,9 @@ def anagram_day2(words):
         key = "".join(sorted(word.lower()))
         
         if key in groups:
-            groups[word].append(word)
+            groups[key].append(word)
         else:
-            groups[word] = [word]
+            groups[key] = [word]
     return list(groups.values())
     
 def main():
