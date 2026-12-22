@@ -1,0 +1,19 @@
+def anagram_day2(words):
+    groups = {}
+    
+    for word in words:
+        key = "".join(sorted(word.lower()))
+        
+        if key in groups:
+            groups[word].append(word)
+        else:
+            groups[word] = [word]
+    return list(groups.values())
+    
+def main():
+    sample = ["tae", 'ate', 'tea', 'tan', 'nat', 'gyatt']
+    result = anagram_day2(sample)
+    print(result)
+    
+if __name__ == "__main__":
+    main()
