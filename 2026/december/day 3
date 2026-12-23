@@ -1,0 +1,19 @@
+def safe_get(data, path, default=None):
+    current = data
+    keys = path.split(".")
+    
+
+
+def main():
+    sample = {
+        "user": {
+            "profile": {"email": "raven@example.com"},
+            "age": 23,
+        }
+    }
+    print(safe_get(sample, "user.profile.email"))
+    print(safe_get(sample, "user.profile.phone", "n/a"))
+    print(safe_get(sample, "user.age.years", "n/a"))
+    
+if __name__ == "__main__":
+    main()
