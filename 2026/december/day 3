@@ -23,3 +23,5 @@ def main():
     
 if __name__ == "__main__":
     main()
+
+# Tripped me up today: the if else logic for isinstance and the not method
