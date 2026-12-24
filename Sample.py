@@ -15,7 +15,7 @@ def cool_loading_animation():
     for i in range(20, 101, 20):
         print(f"Loading modules... {i}%")
         time.sleep(0.5)
-    print("The system is ready!")
+    print("The system is ready!!")
 
 
 def simulate_mfa():
