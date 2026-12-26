@@ -19,7 +19,7 @@ def cool_loading_animation():
 
 
 def simulate_mfa():
-    print("\n--- Multi-Factor Authentication ---")
+    print("\n Multi-Factor Authentication ")
     correct_code = str(random.randint(100000, 999999))
     print(f"[SYSTEM MESSAGE: Your MFA code is {correct_code}]")
 
