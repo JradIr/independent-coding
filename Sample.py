@@ -13,7 +13,7 @@ class SystemAdministratorUser:
 def cool_loading_animation():
     print("Initializing the Enterprise Framework (please wait)")
     for i in range(20, 101, 20):
-        print(f"Loading modules... {i}%")
+        print(f"Loading modules {i}%")
         time.sleep(0.5)
     print("The system is ready")
 
