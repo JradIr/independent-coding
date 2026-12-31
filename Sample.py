@@ -25,7 +25,7 @@ def simulate_mfa():
 
     attempts_left = 3
     while attempts_left > 0:
-        user_code = input("Enter the 6-digit MFA code sent to your device: ").strip()
+        user_code = input("Enter the 6-digit MFA code sent to your device:  ").strip()
         if user_code == correct_code:
             print("MFA Verified. Access granted")
             return True
