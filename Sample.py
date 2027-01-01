@@ -64,7 +64,7 @@ def select_environment():
         print(message)
         return env, ip_address
 
-    print("Error: Unrecognized environment. Defaulting to safe-mode.")
+    print("Errors: Unrecognized environment. Defaulting to safe-mode.")
     return "safe-mode", "0.0.0.0"
 
 
